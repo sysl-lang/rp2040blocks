@@ -119,7 +119,7 @@ end up
 // status bits stop meaning what this loop reads them to mean. So the loop is balanced: it pushes
 // while there is room and pops while there is anything there, and finishes when as many frames have
 // come back as went out.
-send(b: Block, data: []u8)
+send(b: Block, data: []const u8)
     var tx: usize = 0
     var rx: usize = 0
     var sink: u32 = 0
@@ -136,7 +136,7 @@ end send
 
 // Send bytes and keep what comes back, which is what a device with something to say needs. The two
 // slices must be the same length; the shorter one decides.
-exchange(b: Block, out: []u8, into: []u8)
+exchange(b: Block, out: []const u8, into: []u8)
     val n = if out.len < into.len then out.len else into.len
     var tx: usize = 0
     var rx: usize = 0

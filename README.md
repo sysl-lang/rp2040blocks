@@ -5,7 +5,7 @@ SPI, and the memory-mapped-register primitives both rest on.
 
 ```hocon
 dependencies {
-  rp2040blocks { git = "github.com/sysl-lang/rp2040blocks", version = "0.1.0" }
+  rp2040blocks { git = "github.com/sysl-lang/rp2040blocks", version = "0.1.3" }
 }
 ```
 

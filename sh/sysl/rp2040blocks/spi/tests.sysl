@@ -75,3 +75,15 @@ a_slower_peripheral_clock_moves_the_divisors_and_not_the_rate()
 
     assert(rate(PERI / 2, slow.0, slow.1) <= 1_000_000)
     assert(slow.0 * (1 + slow.1) < fast.0 * (1 + fast.1))
+
+// Typed, never run: the registers these reach are not there on a host.
+private send_and_exchange(b: Block, read_only: []const u8, writable: []u8, into: []u8)
+    send(b, read_only)
+    send(b, writable)
+    exchange(b, read_only, into)
+    exchange(b, writable, into)
+
+@test("both transfers take bytes that may only be read, and writable ones as before")
+transfers_take_read_only_bytes()
+    var bytes: [2]u8 = [0; 2]
+    if PERI == 0 then send_and_exchange(spi0(), "hi".bytes, bytes[..], bytes[..])

@@ -21,10 +21,10 @@
 
 package {
   name    = "rp2040blocks"
-  version = "0.1.2"
+  version = "0.1.3"
 
-  // The compiler this was written against: it builds without warnings on 0.6.0.
-  sysl = "0.6.0"
+  // The oldest compiler this claims: its read-only slices are written `[]const u8`.
+  sysl = "0.21.0"
 }
 
 // **The one dependency is the register map**, which is constants and nothing else — no code, no C,
